@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe *)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\da\\\\extract_dll.ps1\")",
+      "Bash(powershell *)",
+      "Bash(python *)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet run *)",
+      "Bash(schtasks /query /fo LIST /v)",
+      "Bash(tasklist /fi \"IMAGENAME eq *Agent*\")",
+      "Bash(bash *)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs",
+      "Bash(wmic OS get FreePhysicalMemory,TotalVisibleMemorySize)",
+      "Bash(curl -s --max-time 30 -N https://api.deepseek.com/anthropic/v1/messages -H 'Content-Type: application/json' -H 'x-api-key: sk-98a660964de543ccbb0d410f39e66ca2' -H 'anthropic-version: 2023-06-01' -H 'accept: text/event-stream' -d '{ *)",
+      "Bash(claude mcp *)"
+    ]
+  }
+}
