@@ -15,7 +15,20 @@
       "mcp__context7__query-docs",
       "Bash(wmic OS get FreePhysicalMemory,TotalVisibleMemorySize)",
       "Bash(curl -s --max-time 30 -N https://api.deepseek.com/anthropic/v1/messages -H 'Content-Type: application/json' -H 'x-api-key: sk-98a660964de543ccbb0d410f39e66ca2' -H 'anthropic-version: 2023-06-01' -H 'accept: text/event-stream' -d '{ *)",
-      "Bash(claude mcp *)"
+      "Bash(claude mcp *)",
+      "Bash(cd *)",
+      "Bash(pip install *)",
+      "Bash(pip list *)",
+      "Bash(python3 -c \"import feedparser; print\\('OK'\\)\")",
+      "Bash(/c/Users/da/AppData/Local/Programs/Python/Python312/python *)",
+      "WebSearch",
+      "WebFetch(domain:www.nature.com)",
+      "WebFetch(domain:github.com)",
+      "mcp__fetch__imageFetch",
+      "Bash(npx -y @yogsoth-ai/semantic-scholar-mcp --help)",
+      "Bash(timeout 10 npx -y @yogsoth-ai/semantic-scholar-mcp)",
+      "mcp__semantic-scholar__relevanceSearch",
+      "mcp__semantic-scholar__paper"
     ]
   }
 }
