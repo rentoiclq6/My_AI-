@@ -629,24 +629,34 @@ show_mcp_guide() {
   echo ""
   echo "🔌 MCP 插件配置..."
   if [ -d "$SYNC_DIR/plugins" ] && [ -f "$SYNC_DIR/plugins/known_marketplaces.json" ]; then
+    local mcp_files
+    mapfile -d '' -t mcp_files < <(find "$SYNC_DIR/plugins/marketplaces" -name ".mcp.json" -print0 2>/dev/null || true)
+    if [ "${#mcp_files[@]}" -eq 0 ]; then
+      echo "  ⏭️  未发现 MCP 插件配置文件"
+      return 0
+    fi
+
     echo "  📋 需要重新安装的 MCP 插件:"
-    find "$SYNC_DIR/plugins/marketplaces" -name ".mcp.json" 2>/dev/null | while read -r mcp_file; do
+    for mcp_file in "${mcp_files[@]}"; do
       mp_name=$(basename "$(dirname "$(dirname "$mcp_file")")")
       plugin_name=$(basename "$(dirname "$mcp_file")")
       echo "     - $plugin_name (来自 $mp_name)"
-      if command -v python3 &>/dev/null; then
-        python3 -c "
+      if command -v python3 >/dev/null 2>&1; then
+        python3 - "$mcp_file" <<'PYCODE' 2>/dev/null || true
 import json
-with open('$mcp_file') as f:
+import sys
+
+path = sys.argv[1]
+with open(path, encoding='utf-8') as f:
     cfg = json.load(f)
-for key in cfg:
-    val = cfg[key]
+for key, val in cfg.items():
     if isinstance(val, dict):
         if 'command' in val:
-            print(f'       → {val[\"command\"]} {\" \".join(val.get(\"args\", []))}')
+            args = val.get('args', [])
+            print('       → {} {}'.format(val['command'], ' '.join(args)))
         elif 'url' in val:
-            print(f'       → {val.get(\"type\",\"\")} {val[\"url\"]}')
-" 2>/dev/null || true
+            print('       → {} {}'.format(val.get('type', ''), val['url']))
+PYCODE
       fi
     done
     echo ""
