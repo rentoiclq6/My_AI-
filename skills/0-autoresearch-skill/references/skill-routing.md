@@ -10,180 +10,165 @@ When you encounter a domain-specific task during research, search the skills lib
 
 ### Data and Preprocessing
 
-| Task | Skill | Location |
-|---|---|---|
-| Large-scale data processing | Ray Data | `05-data-processing/ray-data/` |
-| Data curation and filtering | NeMo Curator | `05-data-processing/nemo-curator/` |
-| Custom tokenizer training | HuggingFace Tokenizers | `02-tokenization/hf-tokenizers/` |
-| Subword tokenization | SentencePiece | `02-tokenization/sentencepiece/` |
+| Task | Skill |
+|---|---|
+| Large-scale data processing | Ray Data |
+| Data curation and filtering | NeMo Curator |
+| Custom tokenizer training | HuggingFace Tokenizers |
+| Subword tokenization | SentencePiece |
 
 ### Model Architecture and Training
 
-| Task | Skill | Location |
-|---|---|---|
-| Large-scale pretraining | Megatron-Core | `01-model-architecture/megatron-core/` |
-| Lightweight LLM training | LitGPT | `01-model-architecture/litgpt/` |
-| State-space models | Mamba | `01-model-architecture/mamba/` |
-| Linear attention models | RWKV | `01-model-architecture/rwkv/` |
-| Small-scale pretraining | NanoGPT | `01-model-architecture/nanogpt/` |
+| Task | Skill |
+|---|---|
+| Large-scale pretraining | Use `accelerate` with DeepSpeed/FSDP backend |
+| Standard training recipes | ml-training-recipes |
+| Small-scale pretraining | ml-training-recipes |
 
 ### Fine-tuning
 
-| Task | Skill | Location |
-|---|---|---|
-| Multi-method fine-tuning | Axolotl | `03-fine-tuning/axolotl/` |
-| Template-based fine-tuning | LLaMA-Factory | `03-fine-tuning/llama-factory/` |
-| Fast LoRA fine-tuning | Unsloth | `03-fine-tuning/unsloth/` |
-| PyTorch-native fine-tuning | Torchtune | `03-fine-tuning/torchtune/` |
+| Task | Skill |
+|---|---|
+| PEFT methods (LoRA/QLoRA) | peft |
+| RL-based fine-tuning (SFT/DPO/PPO/GRPO) | trl-fine-tuning |
+| Distributed fine-tuning | accelerate |
 
 ### Post-training (RL / Alignment)
 
-| Task | Skill | Location |
-|---|---|---|
-| PPO, DPO, SFT pipelines | TRL | `06-post-training/trl/` |
-| Group Relative Policy Optimization | GRPO | `06-post-training/grpo-rl-training/` |
-| Scalable RLHF | OpenRLHF | `06-post-training/openrlhf/` |
-| Reference-free alignment | SimPO | `06-post-training/simpo/` |
+| Task | Skill |
+|---|---|
+| PPO, DPO, SFT, GRPO pipelines | trl-fine-tuning |
 
 ### Interpretability
 
-| Task | Skill | Location |
-|---|---|---|
-| Transformer circuit analysis | TransformerLens | `04-mechanistic-interpretability/transformerlens/` |
-| Sparse autoencoder training | SAELens | `04-mechanistic-interpretability/saelens/` |
-| Intervention experiments | NNsight | `04-mechanistic-interpretability/nnsight/` |
-| Causal tracing | Pyvene | `04-mechanistic-interpretability/pyvene/` |
+| Task | Skill |
+|---|---|
+| Transformer circuit analysis | TransformerLens |
+| Sparse autoencoder training | SAELens |
+| Intervention experiments | NNsight |
+| Causal tracing | Pyvene |
 
 ### Distributed Training
 
-| Task | Skill | Location |
-|---|---|---|
-| ZeRO optimization | DeepSpeed | `08-distributed-training/deepspeed/` |
-| Fully sharded data parallel | FSDP | `08-distributed-training/fsdp/` |
-| Multi-GPU abstraction | Accelerate | `08-distributed-training/accelerate/` |
-| Training framework | PyTorch Lightning | `08-distributed-training/pytorch-lightning/` |
-| Distributed data + training | Ray Train | `08-distributed-training/ray-train/` |
+| Task | Skill |
+|---|---|
+| Multi-GPU / distributed training | accelerate |
 
 ### Evaluation
 
-| Task | Skill | Location |
-|---|---|---|
-| Standard LLM benchmarks | lm-evaluation-harness | `11-evaluation/lm-eval-harness/` |
-| NeMo-integrated evaluation | NeMo Evaluator | `11-evaluation/nemo-evaluator/` |
-| Custom eval tasks | Inspect AI | `11-evaluation/inspect-ai/` |
+| Task | Skill |
+|---|---|
+| Standard LLM benchmarks | lm-evaluation-harness |
+| NeMo-integrated evaluation | NeMo Evaluator |
+| Custom eval tasks | Inspect AI |
 
 ### Inference and Serving
 
-| Task | Skill | Location |
-|---|---|---|
-| High-throughput serving | vLLM | `12-inference-serving/vllm/` |
-| NVIDIA-optimized inference | TensorRT-LLM | `12-inference-serving/tensorrt-llm/` |
-| CPU / edge inference | llama.cpp | `12-inference-serving/llama-cpp/` |
-| Structured generation serving | SGLang | `12-inference-serving/sglang/` |
+| Task | Skill |
+|---|---|
+| High-throughput serving | vLLM |
+| NVIDIA-optimized inference | TensorRT-LLM |
+| CPU / edge inference | llama.cpp |
+| Structured generation serving | SGLang |
 
 ### Experiment Tracking
 
-| Task | Skill | Location |
-|---|---|---|
-| Full experiment tracking | Weights & Biases | `13-mlops/wandb/` |
-| Open-source tracking | MLflow | `13-mlops/mlflow/` |
-| Training visualization | TensorBoard | `13-mlops/tensorboard/` |
+| Task | Skill |
+|---|---|
+| Full experiment tracking | Weights & Biases |
+| Open-source tracking | MLflow |
+| Training visualization | TensorBoard |
 
 ### Optimization Techniques
 
-| Task | Skill | Location |
-|---|---|---|
-| Efficient attention | Flash Attention | `10-optimization/flash-attention/` |
-| 4/8-bit quantization | bitsandbytes | `10-optimization/bitsandbytes/` |
-| GPTQ quantization | GPTQ | `10-optimization/gptq/` |
-| AWQ quantization | AWQ | `10-optimization/awq/` |
-| GGUF format (llama.cpp) | GGUF | `10-optimization/gguf/` |
-| PyTorch-native quantization | Quanto | `10-optimization/quanto/` |
+| Task | Skill |
+|---|---|
+| Efficient attention | flash-attention |
+| 4/8-bit quantization | bitsandbytes |
 
 ### Safety and Alignment
 
-| Task | Skill | Location |
-|---|---|---|
-| Constitutional AI training | Constitutional AI | `07-safety-alignment/constitutional-ai/` |
-| Content safety classification | LlamaGuard | `07-safety-alignment/llamaguard/` |
-| Guardrail pipelines | NeMo Guardrails | `07-safety-alignment/nemo-guardrails/` |
-| Prompt injection detection | Prompt Guard | `07-safety-alignment/prompt-guard/` |
+| Task | Skill |
+|---|---|
+| Constitutional AI training | Constitutional AI |
+| Content safety classification | LlamaGuard |
+| Guardrail pipelines | NeMo Guardrails |
+| Prompt injection detection | Prompt Guard |
 
 ### Infrastructure
 
-| Task | Skill | Location |
-|---|---|---|
-| Serverless GPU compute | Modal | `09-infrastructure/modal/` |
-| Multi-cloud orchestration | SkyPilot | `09-infrastructure/skypilot/` |
-| GPU cloud instances | Lambda Labs | `09-infrastructure/lambda-labs/` |
+| Task | Skill |
+|---|---|
+| Serverless GPU compute | Modal |
+| Multi-cloud orchestration | SkyPilot |
+| GPU cloud instances | Lambda Labs |
 
 ### Agents and RAG
 
-| Task | Skill | Location |
-|---|---|---|
-| Agent pipelines | LangChain | `14-agents/langchain/` |
-| Knowledge retrieval agents | LlamaIndex | `14-agents/llamaindex/` |
-| Lightweight agents | Smolagents | `14-agents/smolagents/` |
-| Claude-based agents | Claude Agent SDK | `14-agents/claude-agent-sdk/` |
-| Vector store (local) | Chroma | `15-rag/chroma/` |
-| Vector similarity search | FAISS | `15-rag/faiss/` |
-| Text embeddings | Sentence Transformers | `15-rag/sentence-transformers/` |
-| Managed vector DB | Pinecone | `15-rag/pinecone/` |
-| Scalable vector DB | Milvus | `15-rag/milvus/` |
+| Task | Skill |
+|---|---|
+| Agent pipelines | LangChain |
+| Knowledge retrieval agents | LlamaIndex |
+| Lightweight agents | Smolagents |
+| Claude-based agents | Claude Agent SDK |
+| Vector store (local) | Chroma |
+| Vector similarity search | FAISS |
+| Text embeddings | Sentence Transformers |
+| Managed vector DB | Pinecone |
+| Scalable vector DB | Milvus |
 
 ### Prompt Engineering and Structured Output
 
-| Task | Skill | Location |
-|---|---|---|
-| Prompt optimization | DSPy | `16-prompt-engineering/dspy/` |
-| Structured LLM output | Instructor | `16-prompt-engineering/instructor/` |
-| Constrained generation | Guidance | `16-prompt-engineering/guidance/` |
-| Grammar-based generation | Outlines | `16-prompt-engineering/outlines/` |
+| Task | Skill |
+|---|---|
+| Prompt optimization | dspy |
+| Structured LLM output | instructor |
 
 ### Multimodal
 
-| Task | Skill | Location |
-|---|---|---|
-| Vision-language models | CLIP | `18-multimodal/clip/` |
-| Speech recognition | Whisper | `18-multimodal/whisper/` |
-| Visual instruction tuning | LLaVA | `18-multimodal/llava/` |
-| Vision-language (Qwen) | Qwen2-VL | `18-multimodal/qwen2-vl/` |
-| Vision-language (Mistral) | Pixtral | `18-multimodal/pixtral/` |
-| Visual understanding | Florence-2 | `18-multimodal/florence-2/` |
-| Document retrieval | ColPali | `18-multimodal/colpali/` |
+| Task | Skill |
+|---|---|
+| Vision-language models | CLIP |
+| Speech recognition | Whisper |
+| Visual instruction tuning | LLaVA |
+| Vision-language (Qwen) | Qwen2-VL |
+| Vision-language (Mistral) | Pixtral |
+| Visual understanding | Florence-2 |
+| Document retrieval | ColPali |
 
 ### Observability
 
-| Task | Skill | Location |
-|---|---|---|
-| LLM tracing and debugging | LangSmith | `17-observability/langsmith/` |
-| LLM observability platform | Phoenix | `17-observability/phoenix/` |
+| Task | Skill |
+|---|---|
+| LLM tracing and debugging | LangSmith |
+| LLM observability platform | Phoenix |
 
 ### Emerging Techniques
 
-| Task | Skill | Location |
-|---|---|---|
-| Mixture of Experts training | MoE Training | `19-emerging-techniques/moe-training/` |
-| Combining trained models | Model Merging | `19-emerging-techniques/model-merging/` |
-| Extended context windows | Long Context | `19-emerging-techniques/long-context/` |
-| Faster inference via drafting | Speculative Decoding | `19-emerging-techniques/speculative-decoding/` |
-| Teacher-student compression | Knowledge Distillation | `19-emerging-techniques/knowledge-distillation/` |
-| Reducing model size | Model Pruning | `19-emerging-techniques/model-pruning/` |
+| Task | Skill |
+|---|---|
+| Mixture of Experts training | MoE Training |
+| Combining trained models | Model Merging |
+| Extended context windows | Long Context |
+| Faster inference via drafting | Speculative Decoding |
+| Teacher-student compression | Knowledge Distillation |
+| Reducing model size | Model Pruning |
 
 ### Research Output
 
-| Task | Skill | Location |
-|---|---|---|
-| Generate research ideas | Research Ideation | `21-research-ideation/` |
-| Write publication-ready paper | ML Paper Writing | `20-ml-paper-writing/` |
+| Task | Skill |
+|---|---|
+| Generate research ideas | Research Ideation |
+| Write publication-ready paper | ML Paper Writing |
 
 ## Common Research Workflows
 
 ### "I need to fine-tune a model and evaluate it"
 
-1. Pick fine-tuning skill based on needs (Unsloth for speed, Axolotl for flexibility)
-2. Use lm-evaluation-harness for standard benchmarks
-3. Track with W&B or MLflow
+1. Use `peft` for LoRA/QLoRA fine-tuning
+2. Use `trl-fine-tuning` for RL alignment
+3. Use `lm-evaluation-harness` for standard benchmarks
+4. Track with W&B, MLflow, or TensorBoard
 
 ### "I need to understand what the model learned"
 
@@ -193,9 +178,8 @@ When you encounter a domain-specific task during research, search the skills lib
 
 ### "I need to do RL training"
 
-1. Start with TRL for standard PPO/DPO
-2. Use GRPO skill for DeepSeek-R1 style training
-3. Scale with OpenRLHF if needed
+1. Use `trl-fine-tuning` for standard PPO/DPO/SFT/GRPO
+2. Distributed training with `accelerate`
 
 ### "I need to run experiments on cloud GPUs"
 
@@ -208,11 +192,8 @@ When you encounter a domain-specific task during research, search the skills lib
 If you're not sure which skill to use:
 
 ```bash
-# Search by keyword in skill names
-ls */*/SKILL.md | head -20
-
-# Search skill descriptions for a keyword
-grep -l "keyword" */*/SKILL.md
+# Search by keyword in skill descriptions
+grep -l "keyword" ~/.claude/skills/*/SKILL.md
 ```
 
-Or search the repository's README.md which lists all skills with descriptions.
+Or search the skills directory directly.
